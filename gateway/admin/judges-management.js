@@ -499,10 +499,6 @@ function getAPIBase() {
 	if (window.SERVER_CONFIG && window.SERVER_CONFIG.BASE_URL) {
 		return window.SERVER_CONFIG.BASE_URL;
 	}
-	// 自动检测当前域名
-	if (typeof window !== 'undefined' && window.location && window.location.origin) {
-		return window.location.origin;
-	}
 	return 'http://localhost:8082';
 }
 
