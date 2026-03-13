@@ -1,0 +1,12 @@
+{
+  "name": "live-debate-platform",
+  "version": "2.0.0",
+  "build": {
+    "builder": "NIXPACKS.Builder"
+  },
+  "deploy": {
+    "numreplicas": 1,
+    "restartpolicyType": "ON_FAILURE",
+    "restartpolicyMaxRetries": 10
+  }
+}

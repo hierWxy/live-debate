@@ -1,15 +1,21 @@
 {
   "name": "live-debate-platform",
   "version": "2.0.0",
-  "description": "直播辩论互动平台 - Vercel部署版",
-  "main": "api/index.js",
+  "description": "直播辩论互动平台",
+  "main": "gateway.js",
   "scripts": {
-    "start": "node api/index.js",
-    "dev": "node api/index.js"
+    "start": "node gateway.js",
+    "dev": "node gateway.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "uuid": "^8.3.2",
+    "ws": "^8.18.3",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
   },
   "engines": {
     "node": ">=14.0.0"
