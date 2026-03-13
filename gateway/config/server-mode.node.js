@@ -1,24 +1,18 @@
 // config/server-mode.node.js (Node.js后端专用)
-// Railway 部署时使用环境变量 PORT
-
-const USE_MOCK_SERVER = true; // 使用模拟服务器模式
-const LOCAL_SERVER_URL = 'http://localhost:8080';
-const REAL_SERVER_URL = 'http://localhost:8080';
-
-// Railway 会自动设置 PORT 环境变量
-const REAL_SERVER_PORT = process.env.PORT || 8080;
-
-// 不再代理到后端服务器
-const BACKEND_SERVER_URL = null;
+const USE_MOCK_SERVER = false; // 改为 false 使用真实服务器
+const LOCAL_SERVER_URL = 'http://localhost:8082';
+const REAL_SERVER_URL = 'http://localhost:8082'; // 网关自身地址
+const REAL_SERVER_PORT = 8082; // 网关监听端口
+const BACKEND_SERVER_URL = 'http://localhost:8080'; // Spring Boot 后端地址（/api 代理目标）
 const REAL_WECHAT_CONFIG = {
     appid: 'wx94289b0d2ca7a802',
     secret: '10409c1193a326a7b328f675b1776195'
 };
-const getLocalIP = () => '127.0.0.1';
+const getLocalIP = () => '192.168.31.189';
 const MOCK_SERVER_CONFIG = {
-    host: '0.0.0.0',
-    port: REAL_SERVER_PORT,
-    url: `http://0.0.0.0:${REAL_SERVER_PORT}`
+    host: getLocalIP(),
+    port: 8082,
+    url: `http://${getLocalIP()}:8082`
 };
 const getCurrentServerConfig = () => {
     if (USE_MOCK_SERVER) {
@@ -34,10 +28,11 @@ const getCurrentServerConfig = () => {
             }
         };
     } else {
+        // 使用真实服务器，直接连接中间层
         return {
             mode: 'real',
             url: REAL_SERVER_URL,
-            port: REAL_SERVER_PORT,
+            port: REAL_SERVER_PORT,  // 使用8080端口，与前端配置保持一致
             wechat: {
                 useMock: false,
                 appid: REAL_WECHAT_CONFIG.appid,
@@ -53,8 +48,15 @@ const printConfig = () => {
     console.log('═══════════════════════════════════════');
     console.log(`模式: ${config.mode === 'mock' ? '🧪 模拟服务器' : '🌐 真实服务器'}`);
     console.log(`地址: ${config.url}`);
-    console.log(`端口: ${config.port}`);
+    if (config.mode === 'mock') {
+        console.log(`本地访问: http://localhost:${config.port}`);
+        console.log(`局域网访问: ${config.url}`);
+    }
     console.log(`微信登录: ${config.wechat.useMock ? '模拟模式' : '真实模式'}`);
+    if (!config.wechat.useMock) {
+        console.log(`微信 AppID: ${config.wechat.appid}`);
+        console.log(`微信 Secret: ${config.wechat.secret ? config.wechat.secret.substring(0, 8) + '...' : '未设置'}`);
+    }
     console.log('═══════════════════════════════════════');
 };
 module.exports = {
