@@ -9,7 +9,8 @@ const serverCfg = require('./config/server-mode.node.js');
 const { getCurrentServerConfig, printConfig, BACKEND_SERVER_URL, PRIORITIZE_BACKEND_SERVER } = serverCfg;
 
 const currentConfig = getCurrentServerConfig();
-const port = currentConfig.port; // 直接使用配置中的端口（mock和非mock模式都已配置为8080）
+// 支持环境变量 PORT，用于云平台部署
+const port = process.env.PORT || currentConfig.port || 8081;
 
 // ==================== WebSocket 支持 ====================
 // 尝试加载 ws 模块（如果未安装需要运行: npm install ws）

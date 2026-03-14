@@ -1,0 +1,10 @@
+{
+  "name": "live-debate-frontend",
+  "buildCommand": "npm install",
+  "startCommand": "node server.js",
+  "env": {
+    "NODE_VERSION": {
+      "value": "18"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "name": "live-gateway",
+  "name": "live-debate-gateway",
   "buildCommand": "npm install",
   "startCommand": "node gateway.js",
   "env": {
